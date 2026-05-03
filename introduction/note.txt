@@ -1,0 +1,24 @@
+import { useState } from 'react';
+
+function UserProfile() {
+  // 1. Initializing state
+  const [name, setName] = useState('Guest');
+
+  return (
+    <div>
+      <p>Hello, {name}!</p>
+      {/* 2. Updating state triggers a UI re-render */}
+      <input 
+        type="text" 
+        onChange={(e) => setName(e.target.value)} 
+        placeholder="Enter your name"
+      />
+    </div>
+  );
+}
+
+export default UserProfile()
+
+
+
+create a dashboard that check if user is logged in and allows them to choose a role and it displays a welcome message depending on the role and the dashboard displays and renders an array of products.
