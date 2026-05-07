@@ -307,7 +307,7 @@ function TaskDashboar() {
           );
         case "customer":
           return(
-             <p>Welcome To Customer Dashboard</p> &&
+             <p>Welcome To Customer Dashboard</p>
           
           );
       }

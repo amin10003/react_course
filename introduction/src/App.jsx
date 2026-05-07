@@ -2,7 +2,14 @@
 // import Registration from "./Components/Registration";
 // import TodoList from "./Components/TodoList";
 
-import TaskDashboar from "./Components/TaskDashboar";
+// import MultiInputForm from "./pages/MultiInputForm";
+import Home from "./pages/Home";
+// import SubmitForm from "./pages/SubmitForm";
+
+// import TaskDashboar from "./Components/TaskDashboar";
+// import ControlledCom from "./pages/ControlledCom";
+
+import { Button } from "@/components/ui/button";
 
 function App() {
   return (
@@ -11,7 +18,17 @@ function App() {
     <TodoList/>
     <Navbar isLoggedin={true}/> */}
 
-      <TaskDashboar />
+      {/* <TaskDashboar /> */}
+
+      {/* <ControlledCom/> */}
+
+      {/* <MultiInputForm/> */}
+      {/* <SubmitForm/> */}
+      {/* <Home/> */}
+
+      <div className="min-h-screen flex items-center justify-center">
+        <Button>Test Button</Button>
+      </div>
     </>
   );
 }

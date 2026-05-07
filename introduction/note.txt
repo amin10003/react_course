@@ -22,3 +22,73 @@ export default UserProfile()
 
 
 create a dashboard that check if user is logged in and allows them to choose a role and it displays a welcome message depending on the role and the dashboard displays and renders an array of products.
+
+
+
+
+
+
+///////////
+
+
+
+import { Button } from '@/Components/ui/button';
+import React, { useReducer } from 'react'
+
+const initialTask = []
+// reducer function
+const reducer = (state, action) => {
+    switch(action.type){
+        case "ADD_TASK":
+            return [...state, {id: Date.now(), text:action.text, completed:false}] ;
+        case "DELETE_TASK":
+            return state.filter(task => task.id !== action.id);
+        case "TASK_STATUS":
+            return state.map(task => task.id === action.id ? {
+                ...task, completed: !task.completed}: task );
+        default:
+            return state
+    }
+}
+function TaskReducer() {
+    const [tasks, dispatch] = useReducer(reducer, initialTask)
+
+    const addTask = (text) => {
+        dispatch({type: "ADD_TASK", text})
+    }
+    const deleteTask = (id) => {
+        dispatch({type: "DELETE_TASK", id})
+    }
+    const TaskStatus = (id) => {
+        dispatch({type: "TASK_STATUS", id})
+    }
+  return (
+    <>
+    <div>
+        <h2>My To Do List</h2>
+        <ul>
+            {tasks.map(task => (
+                <li key={task.id}>
+                    <span>{task.text}</span>
+                    <Button onClick={()=> TaskStatus(task.id)}>
+                        {task.completed ? "Completed" : "Not Completed"}
+                    </Button>
+                    <Button onClick={()=> deleteTask(task.id)}>
+                        Delete
+                    </Button>
+                </li>
+            ))}
+        </ul>
+        <input type="text" placeholder='Add a Task' 
+        onKeyUp={(e) => {
+            if (e.key === "Enter" && e.target.value ) {
+                addTask(e.target.value) ;
+            e.target.value = " "
+            }
+        }} />
+    </div>
+    </>
+  )
+}
+
+export default TaskReducer
