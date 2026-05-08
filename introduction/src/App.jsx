@@ -1,5 +1,5 @@
 // import Navbar from "./Components/Navbar";
-// import Registration from "./Components/Registration";
+import Registration from "./Components/Registration";
 // import TodoList from "./Components/TodoList";
 
 // import MultiInputForm from "./pages/MultiInputForm";
@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 function App() {
   return (
     <>
-      {/* <Registration/>
+      {/* 
     <TodoList/>
     <Navbar isLoggedin={true}/> */}
 
@@ -25,10 +25,12 @@ function App() {
       {/* <MultiInputForm/> */}
       {/* <SubmitForm/> */}
       {/* <Home/> */}
-
+      {/* 
       <div className="min-h-screen flex items-center justify-center">
         <Button>Test Button</Button>
-      </div>
+      </div> */}
+
+      <Registration />
     </>
   );
 }
